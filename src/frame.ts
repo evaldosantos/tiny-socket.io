@@ -35,3 +35,25 @@ export function decodeFrame(buf: Buffer): Frame {
 
   return { fin, opcode, payload };
 }
+
+// server -> client: [FIN+opcode] [MASK=0 + len] [0, 2 or 8 bytes ext. len] [raw payload]
+export function encodeFrame(payload: Buffer, opcode = 0x1): Buffer {
+  const length = payload.length;
+  let header: Buffer;
+
+  if (length < 126) {
+    header = Buffer.alloc(2);
+    header.writeUInt8(length, 1);
+  } else if (length < 65536) {
+    header = Buffer.alloc(4);
+    header.writeUInt8(126, 1);
+    header.writeUInt16BE(length, 2);
+  } else {
+    header = Buffer.alloc(10);
+    header.writeUInt8(127, 1);
+    header.writeBigUInt64BE(BigInt(length), 2);
+  }
+
+  header.writeUInt8(0b1000_0000 | opcode, 0);
+  return Buffer.concat([header, payload]);
+}
