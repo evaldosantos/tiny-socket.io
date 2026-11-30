@@ -52,3 +52,5 @@ server -> client: [FIN+opcode] [MASK=0 + len] [0, 2 or 8 bytes ext. len]        
 ## References
 
 - [RFC 6455 - The WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455)
+- [MDN - Writing WebSocket servers](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers)
+- [Building a WebSocket server in pure Node.js (DEV)](https://dev.to/itspedram/building-a-websocket-server-in-pure-nodejs-no-libraries-to-understand-how-it-works-backstage-3n8h)
