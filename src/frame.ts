@@ -1,5 +1,6 @@
 export type Frame = { fin: boolean; opcode: number; payload: Buffer };
 
+// decode: [FIN+opcode] [MASK=1 + tamanho] [0, 2 ou 8 bytes] [máscara 4 bytes] [conteúdo mascarado]
 export function decodeFrame(buf: Buffer): Frame {
   const byte0 = buf.readUInt8(0);
   const byte1 = buf.readUInt8(1);
