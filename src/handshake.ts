@@ -1,6 +1,7 @@
 import { createServer, IncomingMessage } from "node:http";
 import { createHash } from "node:crypto";
 import type { Duplex } from "node:stream";
+import { decodeFrame } from './frame'
 
 const GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
 
@@ -34,7 +35,10 @@ server.on("upgrade", (req: IncomingMessage, socket: Duplex) => {
   ];
   socket.write(response.join("\r\n") + "\r\n\r\n");
 
-  socket.on("data", (buf) => console.log("chegou frame:", buf));
+  socket.on("data", (buf) => {
+    const frame = decodeFrame(buf);
+    console.log("opcode:", frame.opcode, "texto:", frame.payload.toString("utf8"));
+    });
 });
 
 server.listen(3000);
